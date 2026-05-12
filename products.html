@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GLOW STOP - Productos anti-acné y protección solar. Crema solar SPF50, serums y packs para cuidar tu piel.">
+  <title>Productos | GLOW STOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="GLOW STOP - Inicio">
+        <img src="logo_glowstop.png" alt="GLOW STOP" class="logo-img">
+      </a>
+      </a>
+      <nav class="nav-main" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link active">Productos</a></li>
+        </ul>
+      </nav>
+      <div class="header-icons">
+        <button class="header-icon-btn" aria-label="Buscar" id="searchBtn">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="header-icon-btn" aria-label="Favoritos" id="wishlistBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-count" id="wishlistCount">0</span>
+        </button>
+        <button class="header-icon-btn" aria-label="Carrito" id="cartBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="products.html" class="mobile-nav-link active">Productos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-inner">
+      <button class="search-close" id="searchClose">&times;</button>
+      <h2 class="search-title">¿Qué buscas?</h2>
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Ej: crema solar, sérum, mascarilla..." autocomplete="off">
+        <button class="search-go" id="searchGo">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="search-suggestions">
+        <span class="search-tag" data-query="solar">Protección Solar</span>
+        <span class="search-tag" data-query="serum">Sérum</span>
+        <span class="search-tag" data-query="mascarilla">Mascarilla</span>
+        <span class="search-tag" data-query="pack">Packs</span>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h2>Tu Carrito</h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Tu carrito está vacío</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">0,00 €</span>
+      </div>
+      <button class="btn btn-primary cart-checkout" onclick="showNotification('Redirigiendo a pago seguro...')">Finalizar Compra</button>
+      <p class="cart-legal-note">Al proceder aceptas nuestros <a href="index.html#legal" class="link-legal">Términos</a> y <a href="index.html#legal" class="link-legal">Política de Devoluciones</a>.</p>
+    </div>
+  </div>
+  <div class="overlay-bg" id="overlayBg"></div>
+
+  <!-- Product Detail Modal -->
+  <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="product-modal-inner">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+      <div class="modal-content">
+        <div class="modal-image-col">
+          <div class="modal-img-placeholder" id="modalImg">
+            <!-- SVG product image injected by JS -->
+          </div>
+          <div class="modal-badges">
+            <span class="modal-badge">✓ Sin parabenos</span>
+            <span class="modal-badge">✓ Dermatológicamente testeado</span>
+            <span class="modal-badge">✓ Vegano</span>
+          </div>
+        </div>
+        <div class="modal-info-col">
+          <span class="modal-category" id="modalCategory"></span>
+          <h2 class="modal-title" id="modalProductTitle"></h2>
+          <div class="modal-stars" id="modalStars"></div>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          
+          <div class="modal-ingredients" id="modalIngredientsSection">
+            <h4>Ingredientes clave</h4>
+            <ul id="modalIngredients"></ul>
+          </div>
+
+          <div class="modal-tone-selector" id="modalToneSelector" style="display:none;">
+            <h4>Selecciona tu tono</h4>
+            <div class="modal-tones" id="modalTones"></div>
+            <span class="modal-selected-tone" id="selectedToneLabel">Selecciona un tono</span>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-primary modal-add-cart" id="modalAddCart">
+              <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Añadir al Carrito
+            </button>
+            <button class="btn btn-wishlist modal-wishlist" id="modalWishlist">
+              <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              Favoritos
+            </button>
+          </div>
+          <p class="modal-legal-note">Envío gratuito en pedidos +50€ · <a href="index.html#legal">Devolución en 14 días</a></p>
+        </div>
+      </div>
+
+      <!-- Reseñas del Producto -->
+      <div class="modal-reviews">
+        <h3>Reseñas de este producto</h3>
+        <div class="modal-reviews-list" id="modalReviewsList"></div>
+      </div>
+
+      <!-- Productos complementarios -->
+      <div class="modal-complementary">
+        <h3>Completa tu rutina</h3>
+        <p class="complementary-subtitle">Estos productos funcionan aún mejor juntos</p>
+        <div class="complementary-grid" id="complementaryGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <section class="products-hero">
+      <h1 class="products-hero-title">Nuestra Gama de Productos</h1>
+      <p class="products-hero-subtitle">Línea completa diseñada para combatir el acné con protección solar integrada. Formulada con ingredientes botánicos efectivos y seguros.</p>
+    </section>
+
+    <section class="filters-section">
+      <!-- Banners de gamas -->
+      <div class="gama-banners">
+        <div class="gama-banner gama-korean" onclick="filterProducts('korean'); setActiveFilter('korean')">
+          <div class="gama-banner-img" style="background-image:url('gama_korean_serum.png')"></div>
+          <div class="gama-banner-info">
+            <span class="gama-tag">Nueva Gama</span>
+            <h3>Korean Calm Green</h3>
+            <p>Cosmética coreana con Centella Asiática para calmar y reparar</p>
+          </div>
+        </div>
+        <div class="gama-banner gama-pink" onclick="filterProducts('pink'); setActiveFilter('pink')">
+          <div class="gama-banner-img" style="background-image:url('gama_parches_pink.png')"></div>
+          <div class="gama-banner-info">
+            <span class="gama-tag">Nueva Gama</span>
+            <h3>Pink Imperfections</h3>
+            <p>Rutina completa día y noche para combatir las imperfecciones</p>
+          </div>
+        </div>
+      </div>
+      <div class="filters-container">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="solar">Protección Solar</button>
+        <button class="filter-btn" data-filter="acne">Anti-Acné</button>
+        <button class="filter-btn" data-filter="korean">Korean Calm Green</button>
+        <button class="filter-btn" data-filter="pink">Pink Imperfections</button>
+        <button class="filter-btn" data-filter="mascarillas">Mascarillas</button>
+        <button class="filter-btn" data-filter="packs">Packs</button>
+      </div>
+    </section>
+
+    <section class="products-section">
+      <div class="cards-grid" id="productsGrid">
+        <!-- Products rendered by JS from PRODUCTS_DATA -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>100% Originales</span></div>
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Pago Seguro SSL</span></div>
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Envío Gratis +50€</span></div>
+        <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Dermatológicamente Testeado</span></div>
+      </div>
+      <div class="footer-middle">
+        <div class="footer-section">
+          <h4>GLOW STOP</h4>
+          <p>Anti-acné con protección solar para pieles sensibles. Creado por Noa Vargas Romero.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="#" onclick="filterProducts('solar')">Protección Solar</a></li>
+            <li><a href="#" onclick="filterProducts('acne')">Cuidado Anti-Acné</a></li>
+            <li><a href="#" onclick="filterProducts('packs')">Packs Completos</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="index.html#legal">Aviso Legal</a></li>
+            <li><a href="index.html#legal">Política de Privacidad</a></li>
+            <li><a href="index.html#legal">Cookies</a></li>
+            <li><a href="index.html#legal">Condiciones de Venta</a></li>
+            <li><a href="index.html#legal">Devoluciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contacto</h4>
+          <ul>
+            <li>hola@glowstop.es</li>
+            <li>+34 900 123 456</li>
+            <li>Madrid, España</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg class="icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+        <p>&copy; 2025 GLOW STOP · Noa Vargas Romero. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Banner -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-banner-content">
+      <p>Usamos cookies para mejorar tu experiencia. <a href="index.html#legal">Más información</a>.</p>
+      <div class="cookie-banner-buttons">
+        <button class="btn btn-secondary btn-sm" onclick="manageCookies()">Gestionar</button>
+        <button class="btn btn-primary btn-sm" onclick="acceptCookies()">Aceptar todas</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

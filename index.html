@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GLOW STOP — Cuida tu piel con nuestra línea anti-acné y protección solar SPF50. Descubre Korean Calm Green y Pink Imperfections.">
+  <title>GLOW STOP | Cuida tu piel, confía en tu luz</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- POP-UP BIENVENIDA -->
+<div id="popupOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999;display:flex;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:14px;max-width:460px;width:90%;padding:40px 32px 30px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3);text-align:center;font-family:'Nanum Myeongjo',Georgia,serif;">
+    
+    <button onclick="document.getElementById('popupOverlay').style.display='none'" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:2rem;cursor:pointer;color:#aaa;line-height:1;">&times;</button>
+
+    <img src="img_solar_spf50.png" alt="Glow Stop" style="width:120px;height:120px;object-fit:contain;margin:0 auto 18px;display:block;">
+
+    <span style="background:#F06292;color:white;font-size:0.72rem;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:14px;">✨ Oferta de bienvenida</span>
+
+    <h2 style="font-family:'Lusitana',Georgia,serif;font-size:1.45rem;color:#333;margin-bottom:10px;line-height:1.3;">10% de descuento<br>en tu primer pedido</h2>
+
+    <p style="font-size:0.88rem;color:#666;margin-bottom:20px;line-height:1.7;">Únete a la comunidad Glow Stop y recibe tu código exclusivo en tu correo.</p>
+
+    <input type="email" id="popupEmail" placeholder="tu@correo.es" style="width:100%;padding:11px 16px;border:1.5px solid rgba(0,0,0,0.15);border-radius:6px;font-family:inherit;font-size:0.95rem;margin-bottom:10px;outline:none;box-sizing:border-box;">
+
+    <button onclick="subscribePopup()" style="width:100%;padding:12px;background:#4CAF50;color:white;border:none;border-radius:6px;font-family:inherit;font-size:0.95rem;cursor:pointer;margin-bottom:14px;">Quiero mi descuento</button>
+
+    <p onclick="document.getElementById('popupOverlay').style.display='none'" style="font-size:0.78rem;color:#aaa;cursor:pointer;text-decoration:underline;margin:0;">No gracias, prefiero pagar el precio completo</p>
+  </div>
+</div>
+
+
+<!-- HEADER -->
+<header class="header" role="banner">
+  <div class="header-container">
+    <a href="index.html" class="logo" aria-label="GLOW STOP">
+      <img src="logo_glowstop.png" alt="GLOW STOP" class="logo-img">
+    </a>
+    <nav class="nav-main" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link active">Inicio</a></li>
+        <li class="nav-item-dropdown">
+          <a href="products.html" class="nav-link nav-link-dropdown">
+            Productos
+            <svg viewBox="0 0 24 24" width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:2.5;margin-left:3px;vertical-align:middle;"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav-dropdown">
+            <a href="products.html?filter=solar" class="nav-dropdown-item"><span class="nav-dropdown-icon">☀️</span>Protección Solar SPF50</a>
+            <a href="products.html?filter=acne" class="nav-dropdown-item"><span class="nav-dropdown-icon">🌿</span>Anti-Acné</a>
+            <a href="products.html?filter=korean" class="nav-dropdown-item"><span class="nav-dropdown-icon">🍃</span>Korean Calm Green</a>
+            <a href="products.html?filter=pink" class="nav-dropdown-item"><span class="nav-dropdown-icon">🌸</span>Pink Imperfections</a>
+            <a href="products.html?filter=packs" class="nav-dropdown-item"><span class="nav-dropdown-icon">🎁</span>Packs y Sets</a>
+            <div class="nav-dropdown-divider"></div>
+            <a href="products.html" class="nav-dropdown-item nav-dropdown-all">Ver todos los productos →</a>
+          </div>
+        </li>
+        <li><a href="#tips" class="nav-link">Tips &amp; Club</a></li>
+      </ul>
+    </nav>
+    <div class="header-icons">
+      <button class="header-icon-btn" aria-label="Buscar" id="searchBtn">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="header-icon-btn" aria-label="Favoritos" id="wishlistBtn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="wishlist-count" id="wishlistCount">0</span>
+      </button>
+      <button class="header-icon-btn" aria-label="Carrito" id="cartBtn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <button class="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link active">Inicio</a></li>
+      <li><a href="products.html" class="mobile-nav-link">Todos los Productos</a></li>
+      <li><a href="products.html?filter=solar" class="mobile-nav-link mobile-sub">☀️ Protección Solar</a></li>
+      <li><a href="products.html?filter=acne" class="mobile-nav-link mobile-sub">🌿 Anti-Acné</a></li>
+      <li><a href="products.html?filter=korean" class="mobile-nav-link mobile-sub">🍃 Korean Calm Green</a></li>
+      <li><a href="products.html?filter=pink" class="mobile-nav-link mobile-sub">🌸 Pink Imperfections</a></li>
+      <li><a href="products.html?filter=packs" class="mobile-nav-link mobile-sub">🎁 Packs y Sets</a></li>
+      <li><a href="#tips" class="mobile-nav-link">Tips &amp; Club</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-inner">
+    <button class="search-close" id="searchClose">&times;</button>
+    <h2 class="search-title">Encuentra lo que necesitas</h2>
+    <div class="search-input-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Explora: crema solar, sérum, mascarilla..." autocomplete="off">
+      <button class="search-go" id="searchGo"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    </div>
+    <div class="search-suggestions">
+      <span class="search-tag" data-query="solar">Protección Solar</span>
+      <span class="search-tag" data-query="serum">Sérum</span>
+      <span class="search-tag" data-query="mascarilla">Mascarilla</span>
+      <span class="search-tag" data-query="korean">Korean</span>
+      <span class="search-tag" data-query="parches">Parches</span>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<!-- CARRITO SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar-header">
+    <h2>Tu carrito</h2>
+    <button class="cart-close" id="cartClose">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Tu carrito está vacío</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal:</span><span id="cartSubtotal">0,00 €</span></div>
+    <div class="cart-shipping-info" id="cartShippingInfo"></div>
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">0,00 €</span></div>
+    <button class="btn btn-primary cart-checkout" id="checkoutBtn">
+      🔒 Pagar ahora
+    </button>
+    <p class="cart-legal-note">Pago seguro SSL · <a href="#legal" class="link-legal">Devoluciones 14 días</a></p>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-modal-inner">
+    <button class="modal-close" id="checkoutClose">&times;</button>
+    <div class="checkout-steps">
+      <div class="checkout-step active" id="step1"><div class="checkout-step-num">1</div><span>Datos</span></div>
+      <div class="checkout-step-line"></div>
+      <div class="checkout-step" id="step2"><div class="checkout-step-num">2</div><span>Envío</span></div>
+      <div class="checkout-step-line"></div>
+      <div class="checkout-step" id="step3"><div class="checkout-step-num">3</div><span>Pago</span></div>
+      <div class="checkout-step-line"></div>
+      <div class="checkout-step" id="step4"><div class="checkout-step-num">4</div><span>Confirmación</span></div>
+    </div>
+    <div class="checkout-panel active" id="panel1">
+      <h3>Datos de contacto</h3>
+      <div class="checkout-form">
+        <div class="form-row">
+          <div class="form-group"><label>Nombre *</label><input type="text" class="form-input" id="fname" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Apellidos *</label><input type="text" class="form-input" placeholder="Tus apellidos"></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico *</label><input type="email" class="form-input" id="femail" placeholder="tu@correo.es"></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" class="form-input" placeholder="+34 6XX XXX XXX"></div>
+      </div>
+      <button class="btn btn-primary checkout-next" onclick="goToStep(2)">Continuar → Envío</button>
+    </div>
+    <div class="checkout-panel" id="panel2">
+      <h3>Dirección de envío</h3>
+      <div class="checkout-form">
+        <div class="form-group"><label>Dirección *</label><input type="text" class="form-input" placeholder="Calle, número, piso"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Código Postal *</label><input type="text" class="form-input" placeholder="28001" maxlength="5"></div>
+          <div class="form-group"><label>Ciudad *</label><input type="text" class="form-input" placeholder="Madrid"></div>
+        </div>
+        <div class="form-group">
+          <label>Método de envío</label>
+          <div class="shipping-options">
+            <label class="shipping-option"><input type="radio" name="shipping" value="standard" checked><span class="shipping-label"><strong>Estándar</strong> · 3-5 días laborables · <em id="stdPrice">3,95 €</em></span></label>
+            <label class="shipping-option"><input type="radio" name="shipping" value="express"><span class="shipping-label"><strong>Exprés</strong> · 24-48 h · <em>7,95 €</em></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="checkout-nav">
+        <button class="btn btn-secondary" onclick="goToStep(1)">← Volver</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Continuar → Pago</button>
+      </div>
+    </div>
+    <div class="checkout-panel" id="panel3">
+      <h3>Resumen y pago</h3>
+      <div class="order-summary" id="orderSummaryItems"></div>
+      <div class="checkout-form" style="margin-top:1.5rem;">
+        <div class="payment-methods">
+          <label class="payment-option"><input type="radio" name="payment" value="card" checked> 💳 Tarjeta bancaria</label>
+          <label class="payment-option"><input type="radio" name="payment" value="bizum"> <strong style="color:#0066FF;">Bizum</strong></label>
+          <label class="payment-option"><input type="radio" name="payment" value="paypal"> <strong style="color:#003087;">PayPal</strong></label>
+        </div>
+        <div id="cardFields" style="margin-top:1rem;">
+          <div class="form-group"><label>Número de tarjeta</label><input type="text" class="form-input" placeholder="•••• •••• •••• ••••" maxlength="19"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Caducidad</label><input type="text" class="form-input" placeholder="MM/AA" maxlength="5"></div>
+            <div class="form-group"><label>CVV</label><input type="text" class="form-input" placeholder="•••" maxlength="3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="order-total-final"><span>Total a pagar:</span><span id="orderSummaryTotal" class="order-total-price"></span></div>
+      <div class="checkout-nav">
+        <button class="btn btn-secondary" onclick="goToStep(2)">← Volver</button>
+        <button class="btn btn-primary" onclick="confirmOrder()" style="background:#2E7D32;">🔒 Confirmar y pagar</button>
+      </div>
+    </div>
+    <div class="checkout-panel" id="panel4">
+      <div class="order-confirmed">
+        <div class="confirmed-icon">✓</div>
+        <h3>¡Pedido confirmado!</h3>
+        <p>Gracias por tu confianza en Glow Stop. Recibirás un correo de confirmación con los detalles de tu envío.</p>
+        <p class="confirmed-num">Nº de pedido: <strong id="orderNum"></strong></p>
+        <button class="btn btn-primary" onclick="closeCheckout()">Seguir explorando</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay-bg" id="overlayBg"></div>
+
+<main class="main-content">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">Crema Solar <span class="highlight">SPF 50</span> Anti-Acné</h1>
+        <p class="hero-subtitle">Protección solar con tratamiento efectivo contra brotes de acne. Tonos adaptables para un acabado natural y uniforme.</p>
+        <p class="hero-price">25,00 €</p>
+        <div class="hero-buttons">
+          <a href="products.html" class="btn btn-primary hero-btn-primary">
+            Descubrir →
+          </a>
+          <button class="btn-text-link" onclick="document.getElementById('tono-section').scrollIntoView({behavior:'smooth'})">Comparar Tonos</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-product-card">
+          <img src="img_solar_spf50.png" alt="Crema Solar Anti-Acné SPF50 Glow Stop" loading="eager">
+          <span class="hero-product-label">Crema Solar SPF 50<sub>Anti-Acné</sub></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección vídeo -->
+  <section class="video-section">
+    <video autoplay muted loop playsinline>
+      <source src="video_hero.mov" type="video/mp4">
+      <source src="video_hero.mov" type="video/quicktime">
+      <img src="img_solar_collection.png" alt="Glow Stop skincare">
+    </video>
+  </section>
+
+  <!-- Banners líneas de producto -->
+  <section class="lines-section">
+    <div class="lines-container">
+      <h2 class="lines-title">Encuentra tu línea</h2>
+      <div class="lines-grid">
+        <a href="products.html?filter=solar" class="line-banner">
+          <div class="line-banner-img" style="background-image:url('img_solar_spf50.png')"></div>
+          <div class="line-banner-overlay"></div>
+          <div class="line-banner-info">
+            <span class="line-banner-tag">☀️ SPF 50</span>
+            <h3>Protección Solar</h3>
+            <p>Protege tu piel del sol mientras tratas el acné</p>
+            <span class="line-banner-cta">Descubrir →</span>
+          </div>
+        </a>
+        <a href="products.html?filter=acne" class="line-banner">
+          <div class="line-banner-img" style="background-image:url('img_serum_gel.jpg')"></div>
+          <div class="line-banner-overlay"></div>
+          <div class="line-banner-info">
+            <span class="line-banner-tag">🌿 Anti-Acné</span>
+            <h3>Tratamiento Activo</h3>
+            <p>Fórmulas que combaten el acné desde el interior</p>
+            <span class="line-banner-cta">Conocer →</span>
+          </div>
+        </a>
+        <a href="products.html?filter=korean" class="line-banner">
+          <div class="line-banner-img" style="background-image:url('gama_korean_serum.png')"></div>
+          <div class="line-banner-overlay"></div>
+          <div class="line-banner-info">
+            <span class="line-banner-tag">🍃 K-Beauty</span>
+            <h3>Korean Calm Green</h3>
+            <p>Centella Asiática para calmar e iluminar</p>
+            <span class="line-banner-cta">Explorar →</span>
+          </div>
+        </a>
+        <a href="products.html?filter=pink" class="line-banner">
+          <div class="line-banner-img" style="background-image:url('gama_parches_pink.png')"></div>
+          <div class="line-banner-overlay"></div>
+          <div class="line-banner-info">
+            <span class="line-banner-tag">🌸 Pink</span>
+            <h3>Pink Imperfections</h3>
+            <p>Rutina completa día y noche</p>
+            <span class="line-banner-cta">Ver rutina →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tonos -->
+  <section class="tono-section" id="tono-section">
+    <h2 class="tono-title">Encuentra tu tono perfecto</h2>
+    <p class="tono-subtitle">Disponible en 9 tonos para adaptarse a cualquier tipo de piel</p>
+    <div class="tono-palette">
+      <div class="tono-item"><div class="tono-swatch" style="background:#FDEBD0;" data-name="01 · Marfil" tabindex="0"></div><span class="tono-label">Marfil</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#F5CBA7;" data-name="02 · Nude Claro" tabindex="0"></div><span class="tono-label">Nude Claro</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#EDBB99;" data-name="03 · Beige Natural" tabindex="0"></div><span class="tono-label">Beige Natural</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#E8C4A0;" data-name="04 · Sand" tabindex="0"></div><span class="tono-label">Sand</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#D4A574;" data-name="05 · Dorado Medio" tabindex="0"></div><span class="tono-label">Dorado Medio</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#C19A6B;" data-name="06 · Miel" tabindex="0"></div><span class="tono-label">Miel</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#A67B5B;" data-name="07 · Toffee" tabindex="0"></div><span class="tono-label">Toffee</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#8B6914;" data-name="08 · Caoba" tabindex="0"></div><span class="tono-label">Caoba</span></div>
+      <div class="tono-item"><div class="tono-swatch" style="background:#5D4E37;" data-name="09 · Ébano" tabindex="0"></div><span class="tono-label">Ébano</span></div>
+    </div>
+    <div id="tonoSelected" class="tono-selected-msg" style="display:none;"></div>
+  </section>
+
+  <!-- Novedades -->
+  <section class="section novedades-section">
+    <h2 class="section-title">Novedades</h2>
+    <div class="novedades-grid">
+      <article class="novedad-card">
+        <div class="novedad-img gradient-card">
+          <span class="novedad-tag">Antes / Después</span>
+        </div>
+        <div class="novedad-content">
+          <h3>Transformación en 4 Semanas</h3>
+          <p>Descubre los resultados reales de nuestra rutina anti-acné. Piel más clara, uniforme y radiante.</p>
+        </div>
+      </article>
+      <article class="novedad-card">
+        <div class="novedad-img gradient-card">
+          <span class="novedad-tag">Pack Regalo</span>
+        </div>
+        <div class="novedad-content">
+          <h3>Pack Cuidado Completo</h3>
+          <p>Ideal regalo: crema solar + serum + tratamiento post-cuidado. Todo lo que necesitas para tu rutina.</p>
+        </div>
+      </article>
+      <article class="novedad-card">
+        <div class="novedad-img gradient-card">
+          <span class="novedad-tag">Nuevo</span>
+        </div>
+        <div class="novedad-content">
+          <h3>Fórmula Avanzada 2.0</h3>
+          <p>Nueva versión con ingredientes botánicos potenciados. Más efectividad, misma delicadeza.</p>
+        </div>
+      </article>
+      <article class="novedad-card">
+        <div class="novedad-img gradient-card">
+          <span class="novedad-tag">Guía</span>
+        </div>
+        <div class="novedad-content">
+          <h3>Guía Rutina Anti-Acné</h3>
+          <p>Aprende paso a paso cómo cuidar tu piel propensa al acné. Consejos de expertos incluidos.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section class="section reviews-section">
+    <h2 class="section-title">La comunidad Glow Stop habla</h2>
+    <div class="cards-grid">
+      <article class="review-card">
+        <div class="review-stars">
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"Llevaba años buscando algo así. Por fin una crema solar que no irrita la piel acneica. El tono se adapta perfectamente y el acabado es mate todo el día."</p>
+        <p class="review-author">— Laura S., Barcelona</p>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"El mejor hallazgo del año. Protege del sol, trata mi acné y unifica el tono. Ya no necesito tres productos distintos para salir de casa cada mañana."</p>
+        <p class="review-author">— Carmen T., Sevilla</p>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star empty" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"Mi dermatóloga la recomienda a sus pacientes. Ingredientes perfectos para piel acneica, sin comedogénicos y con protección solar de verdad."</p>
+        <p class="review-author">— María G., Valencia</p>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="review-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"El sérum coreano con Centella Asiática es increíble. En dos semanas mis rojeces mejoraron notablemente. No me lo esperaba tan rápido, sinceramente."</p>
+        <p class="review-author">— Yolanda P., Madrid</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIPS Y CLUB -->
+  <section class="section tips-section" id="tips">
+    <h2 class="section-title">Tips &amp; Club Glow Stop</h2>
+    <p class="tips-intro">Consejos de expertos para sacar el máximo partido a tu rutina y acceder a ventajas exclusivas del club.</p>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🌅</div>
+        <h3>Rutina de mañana</h3>
+        <p>Limpia → Sérum → Crema Solar SPF50. Solo 3 pasos para una piel protegida todo el día. El orden importa: el sérum activa los principios activos y el SPF sella la protección.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌙</div>
+        <h3>Rutina de noche</h3>
+        <p>Tónico Nocturno → Crema de Noche. La piel se regenera mientras duermes. Aplica el tónico primero para preparar la piel y maximizar la absorción de la crema reparadora.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🆘</div>
+        <h3>Emergencias acné</h3>
+        <p>Grano de última hora? Aplica un Parche Solution Pink antes de dormir. Por la mañana el volumen habrá reducido y puedes poner maquillaje encima sin que se note nada.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧖</div>
+        <h3>Ritual semanal</h3>
+        <p>Una vez por semana aplica la Mascarilla Glow Stop Patch durante 20 minutos. Los lunes o jueves son perfectos para el reset de tu piel antes del fin de semana.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💌</div>
+        <h3>Únete al Club</h3>
+        <p>Suscríbete y consigue un <strong>10% de descuento</strong> en tu primer pedido, acceso anticipado a lanzamientos y muestras gratuitas con cada compra realizada.</p>
+        <button class="btn btn-primary btn-sm" style="margin-top:1rem;" onclick="document.getElementById('popupOverlay').classList.add('active')">Unirme al Club</button>
+      </div>
+      <div class="tip-card tip-card-highlight">
+        <div class="tip-icon">⭐</div>
+        <h3>Ingrediente estrella</h3>
+        <p>La <strong>Centella Asiática</strong> es el secreto de la cosmética coreana. Calma la inflamación, acelera la cicatrización y refuerza la barrera cutánea. Encuéntrala en nuestra gama Korean Calm Green.</p>
+        <a href="products.html?filter=korean" class="btn btn-secondary btn-sm" style="margin-top:1rem;">Ver gama Korean →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN KOREAN CALM GREEN -->
+  <section class="section gama-section gama-section-korean">
+    <h2 class="section-title gama-title-korean">Korean Calm Green</h2>
+    <p class="gama-subtitle">Cosmética coreana con Centella Asiática para calmar, reparar e iluminar tu piel</p>
+    <div class="gama-products-grid">
+      <div class="gama-product-card" onclick="window.location='products.html?filter=korean'">
+        <div class="gama-product-img"><img src="gama_gren_perfect_cream.png" alt="Crema Gren Perfect" loading="lazy"></div>
+        <h3>Crema facial antiimperfecciones Gren Perfect</h3>
+        <p>La última innovación en cosmética coreana que disminuye las rojeces desde la primera aplicación.</p>
+        <span class="gama-product-price">15,99 €</span>
+      </div>
+      <div class="gama-product-card" onclick="window.location='products.html?filter=korean'">
+        <div class="gama-product-img"><img src="gama_korean_serum.png" alt="Suero Centella Asiática" loading="lazy"></div>
+        <h3>Suero con Centella Asiática</h3>
+        <p>Este suero es perfecto para incorporar en tu rutina de cuidado de la piel para combatir el acné.</p>
+        <span class="gama-product-price">18,99 €</span>
+      </div>
+      <div class="gama-product-card" onclick="window.location='products.html?filter=korean'">
+        <div class="gama-product-img"><img src="gama_korean_patch.png" alt="Mascarilla Centella Asiática" loading="lazy"></div>
+        <h3>Mascarilla de Centella Asiática y extracto de pepino</h3>
+        <p>Brinda calma y frescura a tu piel, perfecto para añadir a tu rutina.</p>
+        <span class="gama-product-price">5,98 €</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="products.html?filter=korean" class="btn btn-secondary">Ver toda la gama Korean →</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PINK IMPERFECTIONS -->
+  <section class="section gama-section gama-section-pink">
+    <h2 class="section-title gama-title-pink">Gama Pink Imperfections</h2>
+    <p class="gama-subtitle">Rutina completa día y noche para combatir las imperfecciones</p>
+    <div class="gama-products-grid gama-products-grid-4">
+      <div class="gama-product-card" onclick="window.location='products.html?filter=pink'">
+        <div class="gama-product-img"><img src="gama_serum_diurno.png" alt="Sérum Facial Diurno" loading="lazy"></div>
+        <h3>Sérum Facial Diurno</h3>
+        <p>El sérum facial de día te protege del sol y trata tu acné desde lo más profundo.</p>
+        <span class="gama-product-price">17,50 €</span>
+      </div>
+      <div class="gama-product-card" onclick="window.location='products.html?filter=pink'">
+        <div class="gama-product-img"><img src="gama_parches_pink.png" alt="Parches Solution Pink" loading="lazy"></div>
+        <h3>Parches Solution Pink</h3>
+        <p>Parches de diferentes tamaños que se adaptan a cada imperfección. Puedes aplicar maquillaje encima.</p>
+        <span class="gama-product-price">12,50 €</span>
+      </div>
+      <div class="gama-product-card" onclick="window.location='products.html?filter=pink'">
+        <div class="gama-product-img"><img src="gama_crema_noche.png" alt="Crema de Noche" loading="lazy"></div>
+        <h3>Crema de Noche</h3>
+        <p>Crema en formato gel que reduce la inflamación de la piel mientras duermes.</p>
+        <span class="gama-product-price">23,99 €</span>
+      </div>
+      <div class="gama-product-card" onclick="window.location='products.html?filter=pink'">
+        <div class="gama-product-img"><img src="gama_tonico_nocturno.png" alt="Tónico Facial Nocturno" loading="lazy"></div>
+        <h3>Tónico Facial Nocturno</h3>
+        <p>Tranquiliza tu piel, proporciona hidratación y recupera el brillo natural.</p>
+        <span class="gama-product-price">10,99 €</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="products.html?filter=pink" class="btn btn-secondary">Ver toda la gama Pink →</a>
+    </div>
+  </section>
+
+  <!-- CARRUSEL MASCARILLAS -->
+  <section class="section mascarillas-section">
+    <h2 class="section-title mascarillas-title">Mascarillas</h2>
+    <p class="gama-subtitle">Elige la mascarilla perfecta para tu tipo de piel</p>
+    <div class="mascarillas-carousel-wrapper">
+      <button class="carousel-btn carousel-prev" onclick="moveCarousel(-1)" aria-label="Anterior">&#8249;</button>
+      <div class="mascarillas-carousel" id="mascarillasCarousel">
+        <div class="mascarilla-card" onclick="window.location='products.html?filter=mascarillas'">
+          <div class="mascarilla-img" style="background:#E91E8C;">
+            <img src="gama_korean_patch.png" alt="Mascarilla Arcilla Rosa" loading="lazy">
+          </div>
+          <h3>NOMBRE</h3>
+          <p>La mascarilla de arcilla rosa combinada con agua de rosas</p>
+          <span class="mascarilla-price">8,99 €</span>
+        </div>
+        <div class="mascarilla-card" onclick="window.location='products.html?filter=mascarillas'">
+          <div class="mascarilla-img" style="background:#FF6B2B;">
+            <img src="gama_serum_diurno.png" alt="Mascarilla Vitamina C" loading="lazy">
+          </div>
+          <h3>NOMBRE</h3>
+          <p>La mascarilla de vitamina C contiene extracto de naranja, zanahoria y miel</p>
+          <span class="mascarilla-price">8,99 €</span>
+        </div>
+        <div class="mascarilla-card" onclick="window.location='products.html?filter=mascarillas'">
+          <div class="mascarilla-img" style="background:#C8D400;">
+            <img src="gama_crema_noche.png" alt="Mascarilla Cúrcuma" loading="lazy">
+          </div>
+          <h3>NOMBRE</h3>
+          <p>La mascarilla contiene cúrcuma, arcilla y miel</p>
+          <span class="mascarilla-price">8,99 €</span>
+        </div>
+        <div class="mascarilla-card" onclick="window.location='products.html?filter=mascarillas'">
+          <div class="mascarilla-img" style="background:#00BCD4;">
+            <img src="gama_tonico_nocturno.png" alt="Mascarilla Arcilla Azul" loading="lazy">
+          </div>
+          <h3>NOMBRE</h3>
+          <p>La mascarilla contiene arcilla azul combinada con agua de mar</p>
+          <span class="mascarilla-price">8,99 €</span>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next" onclick="moveCarousel(1)" aria-label="Siguiente">&#8250;</button>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="products.html?filter=mascarillas" class="btn btn-secondary">Ver todas las mascarillas →</a>
+    </div>
+  </section>
+
+
+  <!-- Legal -->
+  <section class="section legal-section" id="legal">
+    <h2 class="section-title">Información Legal</h2>
+    <div class="legal-tabs">
+      <button class="legal-tab active" data-tab="aviso">Aviso Legal</button>
+      <button class="legal-tab" data-tab="privacidad">Privacidad</button>
+      <button class="legal-tab" data-tab="cookies">Cookies</button>
+      <button class="legal-tab" data-tab="condiciones">Condiciones de Venta</button>
+      <button class="legal-tab" data-tab="devoluciones">Devoluciones</button>
+    </div>
+    <div class="legal-content active" id="tab-aviso">
+      <h3>Aviso Legal</h3>
+      <p><strong>Titular:</strong> Noa Vargas Romero — Glow Stop | <strong>Domicilio:</strong> Madrid, España | <strong>Contacto:</strong> hola@glowstop.es | <strong>Tel:</strong> +34 900 123 456</p>
+      <p>En cumplimiento del artículo 10 de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE), GLOW STOP facilita la presente información. El acceso y uso de este sitio web implica la aceptación de las presentes condiciones. GLOW STOP se reserva el derecho de modificar el contenido del sitio en cualquier momento sin previo aviso. Todos los contenidos del sitio son propiedad intelectual de GLOW STOP o de terceros, sin que puedan entenderse cedidos derechos de explotación al usuario.</p>
+    </div>
+    <div class="legal-content" id="tab-privacidad">
+      <h3>Política de Privacidad</h3>
+      <p>En cumplimiento del <strong>RGPD (UE) 2016/679</strong> y la <strong>LOPDGDD 3/2018</strong>: <strong>Responsable:</strong> Noa Vargas Romero, Madrid. <strong>Finalidad:</strong> Gestión de pedidos, atención al cliente y comunicaciones comerciales con consentimiento previo. <strong>Legitimación:</strong> Ejecución de contrato y consentimiento explícito. <strong>Destinatarios:</strong> Empresas de transporte y entidades financieras. No se ceden datos a terceros salvo obligación legal. <strong>Derechos:</strong> Acceso, rectificación, supresión, oposición y portabilidad escribiendo a hola@glowstop.es. Puede reclamar ante la AEPD (www.aepd.es).</p>
+    </div>
+    <div class="legal-content" id="tab-cookies">
+      <h3>Política de Cookies</h3>
+      <p>Este sitio utiliza <strong>cookies técnicas</strong> (necesarias para el funcionamiento), <strong>analíticas</strong> (tráfico anónimo) y <strong>de marketing</strong> (solo con su consentimiento explícito). Puede configurar su navegador para rechazarlas, aunque esto puede afectar al funcionamiento del sitio. Más información en <a href="https://www.aepd.es" target="_blank">www.aepd.es</a>.</p>
+    </div>
+    <div class="legal-content" id="tab-condiciones">
+      <h3>Condiciones Generales de Venta</h3>
+      <p>Todos los precios incluyen IVA. Procesamos pedidos en 24-48 h laborables. <strong>Envío estándar:</strong> 3,95 € (gratuito en pedidos superiores a 50 €), plazo 3-5 días laborables en España peninsular. <strong>Envío exprés:</strong> 7,95 €, plazo 24-48 h. Métodos de pago: tarjeta bancaria, Bizum y PayPal, todos con cifrado SSL. Legislación española aplicable; tribunales de Madrid para cualquier controversia.</p>
+    </div>
+    <div class="legal-content" id="tab-devoluciones">
+      <h3>Política de Devoluciones</h3>
+      <p>Derecho de desistimiento de <strong>14 días naturales</strong> desde la recepción (Real Decreto Legislativo 1/2007). <strong>Excepción:</strong> No se aceptan devoluciones de productos cosméticos abiertos por razones de higiene y salud. <strong>Procedimiento:</strong> Escribe a hola@glowstop.es indicando número de pedido y motivo. El reembolso se realiza en un máximo de 14 días una vez recibido el producto en perfectas condiciones. Productos defectuosos o erróneos: contacta en 48 h desde la recepción, procederemos a sustitución o reembolso sin coste adicional.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>100% Originales</span></div>
+      <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Pago Seguro SSL</span></div>
+      <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Envío Gratis +50€</span></div>
+      <div class="footer-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Dermatológicamente Testeado</span></div>
+    </div>
+    <div class="footer-middle">
+      <div class="footer-section">
+        <h4>GLOW STOP</h4>
+        <p>Cuida tu piel, confía en tu luz. Anti-acné con protección solar para pieles con tendencia acneica. Creado por Noa Vargas Romero.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="products.html?filter=solar">Protección Solar SPF50</a></li>
+          <li><a href="products.html?filter=acne">Anti-Acné</a></li>
+          <li><a href="products.html?filter=korean">Korean Calm Green</a></li>
+          <li><a href="products.html?filter=pink">Pink Imperfections</a></li>
+          <li><a href="products.html?filter=packs">Packs y Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#legal" onclick="openLegalTab('aviso')">Aviso Legal</a></li>
+          <li><a href="#legal" onclick="openLegalTab('privacidad')">Política de Privacidad</a></li>
+          <li><a href="#legal" onclick="openLegalTab('cookies')">Política de Cookies</a></li>
+          <li><a href="#legal" onclick="openLegalTab('condiciones')">Condiciones de Venta</a></li>
+          <li><a href="#legal" onclick="openLegalTab('devoluciones')">Devoluciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📧 hola@glowstop.es</li>
+          <li>📞 +34 900 123 456</li>
+          <li>📍 Madrid, España</li>
+          <li><a href="#tips" style="color:var(--green-primary);margin-top:6px;display:inline-block;">💌 Únete al Club →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg class="icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+      </div>
+      <p>&copy; 2025 GLOW STOP · Noa Vargas Romero. Todos los derechos reservados.</p>
+      <p class="footer-legal-links"><a href="#legal" onclick="openLegalTab('aviso')">Aviso Legal</a> · <a href="#legal" onclick="openLegalTab('privacidad')">Privacidad</a> · <a href="#legal" onclick="openLegalTab('cookies')">Cookies</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-banner-content">
+    <p>Usamos cookies para mejorar tu experiencia. <a href="#legal" onclick="openLegalTab('cookies'); closeCookieBanner();">Más información</a>.</p>
+    <div class="cookie-banner-buttons">
+      <button class="btn btn-secondary btn-sm" onclick="manageCookies()">Gestionar</button>
+      <button class="btn btn-primary btn-sm" onclick="acceptCookies()">Aceptar todas</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
